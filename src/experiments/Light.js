@@ -28,10 +28,15 @@ export default function Light() {
   camera.position.z = 5;
   scene.add(camera);
 
-  const light = new THREE.DirectionalLight(0xffffff, 1); //두 번째 파라미터는 빛의 강도
-  light.position.x = 1;
-  light.position.z = 2;
-  scene.add(light);
+  //Light
+  //ambientLight - 은은하게 전체적으로 조명 적용해줌
+  const ambientLight = new THREE.AmbientLight("white", 0.5);
+  scene.add(ambientLight);
+
+  const directionalLight = new THREE.DirectionalLight(0xffffff, 1); //두 번째 파라미터는 빛의 강도
+  directionalLight.position.x = 1;
+  directionalLight.position.z = 2;
+  scene.add(directionalLight);
 
   //Mesh
   const geometory = new THREE.BoxGeometry(1, 1, 1);
