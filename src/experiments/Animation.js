@@ -1,8 +1,8 @@
 import * as THREE from "three";
 
-// ------ 브라우저 창 사이즈 변경에 대응하기 (반응형, 빔프 <-> 컴퓨터 화면 교체시 사용)
+// ------ 애니메이션
 
-export default function Light() {
+export default function Animation() {
   //renderer 세팅
   const canvas = document.querySelector("#three-canvas");
   const renderer = new THREE.WebGLRenderer({
@@ -23,8 +23,6 @@ export default function Light() {
     0.1, //보통 0.1정도 함
     1000
   );
-  camera.position.x = 2;
-  camera.position.y = 2;
   camera.position.z = 5;
   scene.add(camera);
 
@@ -42,7 +40,22 @@ export default function Light() {
   scene.add(mesh);
 
   //그리기
-  renderer.render(scene, camera);
+  const clock = new THREE.Clock();
+
+  function draw() {
+    const time = clock.getElapsedTime();
+
+    // 각도는 Radian을 사용
+    // mesh.rotation.y += 0.1;
+    // mesh.rotation.y += THREE.MathUtils.degToRad(1); //=1도, 각도를 라디안으로 변환해주는 메서드
+    mesh.rotation.y = time;
+    // mesh.rotation.y = 2 * time; //빠르게는 이렇게
+    /* 곱하기를 해줌으로써 성능 보정 -> 기기마다 성능이 다르니 같은 속도로 돌아갈 수 있도록 해주는 방법 */
+
+    renderer.render(scene, camera);
+
+    window.requestAnimationFrame(draw);
+  }
 
   function setSize() {
     //카메라
@@ -54,4 +67,6 @@ export default function Light() {
 
   //이벤트
   window.addEventListener("resize", setSize);
+
+  draw();
 }
