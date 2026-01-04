@@ -57,7 +57,7 @@ npm start 또는 npm run build 실행 시 에러가 난다면 Node.js를 LTS 버
 
 ![Orthograpthic Camera](.\public\assets\image_3_2_Orthograpthic.png)
 
-> Orthograpthic Camera
+> Orthograpthic Camera, 빔 프로젝트 화면 구현 시에 사용하면 좋을 듯 함
 
 ### Share
 
@@ -73,3 +73,7 @@ camera.position.x = 1;
 camera.position.y = 2;
 /* 미터로 가정해서, 거리에 대한 기준을 우리가 세워야 함!*/
 ```
+
+## 고해상도 표현
+
+three.js에서 고해상도로 표현해줄 때 쓰는 메서드 (setPixelRatio)
