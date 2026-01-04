@@ -77,3 +77,36 @@ camera.position.y = 2;
 ## 고해상도 표현
 
 three.js에서 고해상도로 표현해줄 때 쓰는 메서드 (setPixelRatio)
+
+## 개발 도구들
+
+### AxesHelper, GridHelper
+
+AxesHelper: 축 설정
+GridHelper: 그리드 설정 도구
+
+```
+  //AxesHelper (축 생성)
+  const axesHelper = new THREE.AxesHelper(3);
+  scene.add(axesHelper);
+
+  //GridHelper (그리드 생성)
+  const gridHelper = new THREE.GridHelper(5);
+  scene.add(gridHelper);
+```
+
+### GUI 컨트롤
+
+Three.js 개발 중, 카메라 위치나 객체 회전 같은 속성 값을 코드 수정 없이 쉽게 변경하며 테스트할 수 있음
+
+```
+npm i dat.gui
+```
+
+```
+  // mesh의 위치 y를 -5에서 5 범위까지 0.1 만큼 움직일 수 있도록 설정
+  const gui = new dat.GUI();
+  gui.add(mesh.position, "y", -5, 5, 0.1).name('y 위치');
+  gui.add(camera.position, "x", -10, 10, 0.01).name("카메라 X");
+
+```
