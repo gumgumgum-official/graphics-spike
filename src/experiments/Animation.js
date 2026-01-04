@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import gsap from "gsap";
 
 // ------ 애니메이션
 
@@ -56,6 +57,12 @@ export default function Animation() {
 
     window.requestAnimationFrame(draw);
   }
+
+  //gsap
+  gsap.to(mesh.position, {
+    duration: 1,
+    y: 2,
+  });
 
   function setSize() {
     //카메라
