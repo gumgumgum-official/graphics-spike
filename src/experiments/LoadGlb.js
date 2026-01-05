@@ -42,10 +42,22 @@ export default function LoadGlb() {
   // gltf loader
   // (로드할 땐 전용 로드가 필요함! import 해야함!)
   const gltfLoader = new GLTFLoader();
+  let mixer;
+
   gltfLoader.load("/models/ilbuni.glb", (gltf) => {
     // console.log(gltf.scene.children[0]);
     const ilbuniMesh = gltf.scene.children[0];
     scene.add(ilbuniMesh);
+
+    //애니메이션
+    mixer = new THREE.AnimationMixer(ilbuniMesh);
+    const actions = [];
+    actions[0] = mixer.clipAction(gltf.animations[0]); //default
+    actions[1] = mixer.clipAction(gltf.animations[1]); //jump
+    actions[0].repetitions = 2; //2번만 반복
+    actions[0].clampWhenFinished = true; //애니메이션 시작 동작으로 멈추기
+    actions[0].play();
+    // actions[1].play();
   });
 
   // 그리기
@@ -53,6 +65,8 @@ export default function LoadGlb() {
 
   function draw() {
     const delta = clock.getDelta();
+
+    if (mixer) mixer.update(delta); //업데이트를 해주어야 애니메이션이 반응을 함
 
     renderer.render(scene, camera);
     window.requestAnimationFrame(draw);
