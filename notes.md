@@ -59,6 +59,20 @@ npm start 또는 npm run build 실행 시 에러가 난다면 Node.js를 LTS 버
 
 > Orthograpthic Camera, 빔 프로젝트 화면 구현 시에 사용하면 좋을 듯 함
 
+#### OrbitControls (화면 드래그로 회전 시키기)
+
+OrbitControls는 Three.js의 카메라 컨트롤러
+
+```
+const controls = new OrbitControls(camera, renderer.domElement);
+```
+
+OrbitControls가 하는 일
+
+1. 마우스 왼쪽 버튼 드래그 → 카메라가 장면 중심을 기준으로 회전 (orbit)
+2. 마우스 휠 → 줌 인/아웃
+3. 마우스 오른쪽 버튼 드래그 → 카메라 패닝 (평행 이동)
+
 ### Share
 
 ![렌더러](./image_4_share.png)
