@@ -10,3 +10,14 @@ links.md (선택): 참고한 문서/이슈/키워드 링크 모음
 ```
 npm i gsap
 ```
+
+## Cannon.js
+
+[cannon.js 문서] (http://schteppe.github.io/cannon.js/docs/)
+-> 주의! https 아니고 http
+
+```
+npm i cannon-es
+```
+
+-es가 최신 버전임
