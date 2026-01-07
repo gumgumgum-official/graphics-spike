@@ -124,3 +124,20 @@ npm i dat.gui
   gui.add(camera.position, "x", -10, 10, 0.01).name("카메라 X");
 
 ```
+
+## 그림자
+
+> ContactMaterial.js 참고
+
+빛에도, 바닥에도, 물체, 렌더러에도 다 shadow 설정 true 해주어야 함
+나머지는 castShodw지만 바닥은 receiveShadow
+
+```
+directionalLight.castShadow = true; //빛 그림자 설정
+floorMesh.receiveShadow = true; //그림자 받는 애(바닥)도 그림자 설정
+sphereMesh.castShadow = true; //물체 설정
+
+//렌더러 설정 중요! (이거 해야지 최종적으로 그림자가 나타남)
+renderer.shadowMap.enabled = true; // 그림자 설정할 때 렌더러에서도 설정해야함
+renderer.shadowMap.type = THREE.PCFShadowMap; //그림자 좀 더 부드럽게 하는 설정
+```
