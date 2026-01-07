@@ -49,8 +49,6 @@ export default function ContactMaterial() {
 
   // Contact Material
   const defaultMaterial = new CANNON.Material("default");
-  const rubberMaterial = new CANNON.Material("rubber");
-  const ironMaterial = new CANNON.Material("iron");
   const defaultContactMaterial = new CANNON.ContactMaterial(
     defaultMaterial,
     defaultMaterial,
@@ -59,17 +57,6 @@ export default function ContactMaterial() {
       restitution: 0.5, //반발력
     }
   );
-  cannonWorld.defaultContactMaterial = defaultContactMaterial; //cannonWorld에 세팅을 해주어야만 적용이 돼. (default로 설정)
-  /*우리는 디폴트만 설정해두고 해도 괜찮을듯 (3D 글씨 떨어질때!) */
-  const rubberDefaultContactMaterial = new CANNON.ContactMaterial(
-    rubberMaterial,
-    defaultMaterial,
-    {
-      friction: 0.5, //마찰력
-      restitution: 0.7, //반발력
-    }
-  );
-  cannonWorld.addContactMaterial(rubberDefaultContactMaterial); //새로운 재질 등록(addContactMaterial)
 
   const floorShape = new CANNON.Plane();
   const floorBody = new CANNON.Body({
@@ -86,7 +73,7 @@ export default function ContactMaterial() {
     mass: 1,
     position: new CANNON.Vec3(0, 10, 0),
     shape: sphereShape,
-    material: rubberMaterial, //재질 설정
+    material: defaultMaterial, //재질 설정
   });
   cannonWorld.addBody(sphereBody);
 
