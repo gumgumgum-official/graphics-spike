@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import * as CANNON from "cannon-es";
+import { PreventDragClick } from "./PreventDragClick";
 
 // ----- Contact Material 재질에 따른 마찰력, 반발력
 
@@ -121,6 +122,18 @@ export default function ContactMaterial() {
 
   // 이벤트
   window.addEventListener("resize", setSize);
+  canvas.addEventListener("click", () => {
+    if (preventDragClick.mouseMoved) return;
+    sphereBody.applyForce(new CANNON.Vec3(0, 300, 0), sphereBody.position); //클릭하면 점프
+    //힘 누적이 안 되도록 하기 위한 설정
+    sphereBody.velocity.x = 0;
+    sphereBody.velocity.y = 0;
+    sphereBody.velocity.z = 0;
+    sphereBody.angularVelocity.x = 0;
+    sphereBody.angularVelocity.y = 0;
+    sphereBody.angularVelocity.z = 0;
+  });
 
+  const preventDragClick = new PreventDragClick(canvas);
   draw();
 }
