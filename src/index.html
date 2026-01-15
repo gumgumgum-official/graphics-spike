@@ -1,14 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="./main.css" />
+    <title>형광펜 스타일 3D 변환</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        display: flex;
+        gap: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+        height: calc(100vh - 40px);
+      }
+
+      .drawing-area,
+      .preview-area {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .drawing-area {
+        flex: 1;
+        min-width: 400px;
+      }
+
+      .preview-area {
+        flex: 1;
+        min-width: 400px;
+      }
+
+      h2 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 24px;
+      }
+
+      #drawingCanvas {
+        border: 3px solid #667eea;
+        border-radius: 10px;
+        cursor: crosshair;
+        background: white;
+        flex: 1;
+        touch-action: none;
+      }
+
+      #threeCanvas {
+        border: 3px solid #764ba2;
+        border-radius: 10px;
+        background: #1a1a2e;
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .controls {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      button {
+        flex: 1;
+        padding: 15px 30px;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        color: white;
+      }
+
+      #clearBtn {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+
+      #clearBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+      }
+
+      #convertBtn {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+
+      #convertBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      .info {
+        margin-top: 10px;
+        padding: 10px;
+        background: #f0f0f0;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #666;
+      }
+
+      @media (max-width: 1024px) {
+        .container {
+          flex-direction: column;
+        }
+
+        .drawing-area,
+        .preview-area {
+          min-width: unset;
+          height: 50vh;
+        }
+      }
+    </style>
   </head>
   <body>
-    <canvas id="three-canvas"> </canvas>
-    <script src="main.js" type="module"></script>
+    <div class="container">
+      <!-- 왼쪽: 그림판 영역 -->
+      <div class="drawing-area">
+        <h2>✍️ 여기에 글씨를 써보세요</h2>
+        <canvas id="drawingCanvas"></canvas>
+        <div class="controls">
+          <button id="clearBtn">🗑️ 지우기</button>
+          <button id="convertBtn">🖍️ 형광펜 3D로 변환!</button>
+        </div>
+        <div class="info">💡 동그라미를 그리면 도넛 모양으로 나타납니다!</div>
+      </div>
+
+      <!-- 오른쪽: 3D 렌더링 영역 -->
+      <div class="preview-area">
+        <h2>🎭 형광펜 3D 미리보기</h2>
+        <div id="threeCanvas"></div>
+        <div class="info">🔄 3D 모델이 자동으로 회전합니다</div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="highlighter-3d.js"></script>
+
+    <!-- 다른 js 파일 실행할 땐 main.js로 실행! -->
+    <!-- <script src="main.js" type="module"></script> -->
   </body>
 </html>
